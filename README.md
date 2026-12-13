@@ -1,37 +1,31 @@
-# On-Device AI Practice & Study Notes (`study-on-device-ai`)
+# Deep Reinforcement Learning Study Notes (`study-deep-rl`)
 
-Hands-on experiments, deployment notes, and latency/memory benchmarks for running neural networks efficiently on resource-constrained edge hardware.
+Structured lecture notes, mathematical derivations, and hands-on implementations following the **UC Berkeley CS 285 — Deep Reinforcement Learning** curriculum (Prof. Sergey Levine).
 
-## Target Platforms
+## UC Berkeley CS 285 Curriculum & Progress
 
-| Platform | Compute Tier | Primary Focus |
-| :--- | :--- | :--- |
-| **NVIDIA Jetson Orin Nano** | Edge GPU / TensorRT | FP16/INT8 quantization, TensorRT engine conversion, real-time vision & RL policy inference |
-| **Raspberry Pi 4** | ARM Cortex-A72 CPU | ONNX Runtime / TFLite CPU inference optimization, multithreading, edge server pipelines |
-| **STM32 Nucleo / ESP32** | Cortex-M / MCU | TinyML model footprint constraints, operator quantization, memory-bounded inference |
+| Lecture / Module | Core Topics | Materials & Code | Status |
+| :---: | :--- | :--- | :---: |
+| **Lec 2** | **Supervised Learning of Behaviors** — Imitation Learning, Behavior Cloning, Distributional Shift & DAgger | [Lecture 2 Notes (PDF)](./Supervised%20Learning%20of%20behaviors.pdf) | `Completed` |
+| **Lec 4–5** | **Introduction to RL & Policy Gradients** — MDP Formulation, REINFORCE, Reward-to-Go, Baselines | *Coming soon* | `In Progress` |
+| **Lec 6** | **Actor-Critic Algorithms** — Bootstrapped Value Targets, Advantage Estimation, GAE | *Coming soon* | `Planned` |
+| **Lec 7–8** | **Value-Based Methods & Deep Q-Learning** — Q-Learning, DQN, Replay Buffers, Double DQN | *Coming soon* | `Planned` |
+| **Lec 9** | **Advanced Policy Gradients** — Natural Policy Gradients, Trust Regions, TRPO & PPO | *Coming soon* | `Planned` |
+| **Lec 10–12** | **Model-Based RL & World Models** — Learned Dynamics, MPC / Shooting, Latent Space Imagination | *Coming soon* | `Planned` |
+| **Lec 13–16** | **Exploration, Offline RL & Soft Actor-Critic** — Maximum-Entropy RL, CQL, Conservative & Offline Updates | *Coming soon* | `Planned` |
 
-## Study & Experiment Roadmap
+---
 
-| Track | Topics | Status |
-| :--- | :--- | :---: |
-| **01. Model Export & Runtimes** | PyTorch → ONNX → TensorRT / ONNX Runtime / TFLite export pipelines & numerical parity checks | `In Progress` |
-| **02. Quantization** | Post-Training Quantization (FP16, Dynamic/Static INT8), calibration datasets, accuracy vs. latency trade-offs | `In Progress` |
-| **03. Pruning & Distillation** | Structured/unstructured pruning, knowledge distillation for lightweight vision & policy backbones | `In Progress` |
-| **04. Edge Benchmarking** | End-to-end latency (p50/p95), throughput (FPS), peak RAM/VRAM, and power-efficiency profiling | `Planned` |
+## Reference Course
 
-## Repository Conventions
+- **Course:** [UC Berkeley CS 285 — Deep Reinforcement Learning](https://rail.eecs.berkeley.edu/deeprlcourse/)
+- **Focus:** Connecting theoretical RL foundations (imitation learning, policy optimization, Q-learning, model-based control, offline RL) directly to practical robotic and embodied AI implementations.
 
-Each experiment folder will follow a consistent layout:
+---
 
-```text
-<track-number>-<topic>/
-├── README.md        # Concept notes, hardware setup, and benchmark tables
-├── scripts/         # Export, quantization, and profiling scripts
-└── results/         # Latency/accuracy measurements and plots
-```
+## Archived Notes (Model Optimization)
 
-## Study Notes & Experiments
-
-* [`Optimization/`](./Optimization/README.md) — Fashion-MNIST CNN Quantization & Pruning
-  * [`quantization.ipynb`](./Optimization/quantization.ipynb) — Symmetric uniform quantization & TFLite Full Integer (INT8) conversion
-  * [`pruning.ipynb`](./Optimization/pruning.ipynb) — Weight magnitude mask pruning (`In Progress`)
+Earlier on-device model compression practice notebooks preserved in this repository:
+- [`Optimization/`](./Optimization/README.md) — Fashion-MNIST CNN Quantization & Pruning
+  - [`quantization.ipynb`](./Optimization/quantization.ipynb) — Symmetric uniform quantization & TFLite Full Integer (`INT8`) conversion (`812 KB → 212 KB`)
+  - [`pruning.ipynb`](./Optimization/pruning.ipynb) — Weight magnitude mask pruning
